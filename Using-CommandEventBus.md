@@ -1,6 +1,30 @@
 # Using `CommandEventBus`
 Fluent command provides full implementation of GWT `EventBus` dispatcher. You can fire command actions over the `EventBus` and register your command handlers as long as they extend `EventHandler` interface. This is another way you can decouple action from implementation in a GWT application. This implementation works on both the client and server sides.
 
+## How does it work?
+First, to send commands over a GWT `EventBus`, the bus instance must of type `CommandEventBus`. The `CommandEventBus` overrides the normal `addHandler` and `fireEvent` methods, so you can down cast your bus to regular GWT `EventBus` reference such as:
+```java
+EventBus bus = new CommandEventBus();
+```
+
+Second, register your command handlers with the bus using standard `EventBus` `addHandler` and `addHandlerToSource` methods. Note, that the handler must implement the GWT `EventHandler` marker interface and that the `EventHandler` interface is a shared GWT interface that is also available on the server side.
+```java
+public class PingHandler implements CommandHandler<PingCommand, String>, EventHandler {...}
+```
+
+Third, use the `EventCommand` to setup commands and `EventCommand.execute()` fires the action over the bus to be handled by one or more handlers.
+```java
+EventCommand.newInstance(new PingCommand("cmd9"), bus)
+	.toString(log::info)
+	.execute();
+```
+Or using the static `PingCommand.ping(String data, EventBus bus)` factory method to shorten things up:
+```java
+PingCommand.ping("cmd10", bus)
+	.toString(log::info)
+	.execute();
+```
+
 ## EventBus example
 ```java
 package org.easylibs.gwt.command.examples.client;
