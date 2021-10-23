@@ -1,4 +1,3 @@
-# Using `CommandEventBus`
 Fluent command provides full implementation of GWT `EventBus` dispatcher. You can fire command actions over the `EventBus` and register your command handlers as long as they extend `EventHandler` interface. This is another way you can decouple action from implementation in a GWT application. This implementation works on both the client and server sides.
 
 ## How does it work?
