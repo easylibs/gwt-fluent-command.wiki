@@ -1,5 +1,5 @@
-# Using CommandEventBus
-Fluent command provides full implementation of GWT EventBus dispatcher. You can fire command actions over the EventBus and register your command handlers as regular event handlers. This is another way you can decouple action from implementation in a GWT application. This implementation works on both the client and server sides.
+# Using `CommandEventBus`
+Fluent command provides full implementation of GWT `EventBus` dispatcher. You can fire command actions over the `EventBus` and register your command handlers as long as they extend `EventHandler` interface. This is another way you can decouple action from implementation in a GWT application. This implementation works on both the client and server sides.
 
 ## EventBus example
 ```java
@@ -20,9 +20,9 @@ import com.google.gwt.event.shared.EventBus;
 
 public class ExampleProgressMonitor {
 
-	private final static Logger log = Logger.getLogger("examples");
+  private final static Logger log = Logger.getLogger("examples");
 
-	public static void main(String[] args) {
+  public static void main(String[] args) {
 		log.info("ExampleProgressMonitor");
 
 		final EventBus bus = new CommandEventBus();
