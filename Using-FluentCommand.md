@@ -66,8 +66,13 @@ The `FluentCommand` interface methods are grouped by functionality and follow ce
 
 ## Variations on method names
 The author hopes that the consistency in method naming proves to be useful and makes it easier to memorize all the different functions these methods provide. Having said that there here are the general conventions on the varioutions of these emthods.
-* The **If** suffix (i.e. `onSuccessIf`) - the method is made up of 2 components a _functional action_ and a _boolean condition_. The functional action is performed only when the condition evaluates to `true`. For example:
+* The **If** suffix (i.e. `onSuccessIf`) - the method is made up of 2 components a _functional action_ and a _boolean condition_. The functional action is performed only when the condition evaluates to `true`. A few examples:
 ```java
 .onSuccessIf(GWT::log, this::isVerbose)
+.onFailureIf(e -> GWT.log(e.getMessage), false)
+.executeAfterIf(aDifferentCommand, result -> result.userName != null)
 ```
-Where the `GWT.log(String)` will be invoked only if the command _succeeds_, we have a _result_ and the method `this.isVerbose()` returns `true`.
+Where the `GWT.log(String)` will be invoked only if the command _succeeds_, we have a _result_ and the method `this.isVerbose()` returns `true`. Similar rule applies to `onFailureIf`, etc...
+  * The `*If(..., boolean b)` - this types of functions can essentially be turned on or off directly with the _boolean_ flag `b`.
+  * The `*if(..., BooleanSupplier predicate)` - the predicate has to be evaluated after the command completes to determine if the functional action/operator is to be performed, as in the example `this::isVerbose` which of course is a method reference to `this.isVerbose()` but at command runtime
+  * The `*if(...,Predicate<R> predicate)` similar to previous predicate but the command's result is provided to determine if the functional action/operation should be performed.
