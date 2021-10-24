@@ -41,12 +41,12 @@ import org.easylibs.gwt.command.event.shared.EventCommand;
 
 import com.google.gwt.event.shared.EventBus;
 
-public class ExampleProgressMonitor {
+public class ExampleEventCommand {
 
   private final static Logger log = Logger.getLogger("examples");
 
   public static void main(String[] args) {
-		log.info("ExampleProgressMonitor");
+		log.info("ExampleEventCommand");
 
 		final EventBus bus = new CommandEventBus();
 
@@ -81,7 +81,7 @@ public class ExampleProgressMonitor {
 ```
 **Output:**
 ```
-ExampleProgressMonitor
+ExampleEventCommand
 any-src: cmd1
 any-src: ..cmd2
 any-src: ..cmd3
