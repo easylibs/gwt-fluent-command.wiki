@@ -29,4 +29,19 @@ EventCommand.newInstance(new PingCommand("Hello World!"), bus)
     .onFailure((Throwable caught) -> GWT.log(caught.getMessage())
     .execute();
 ```
-This last bit, creates a new instance of the fluent command `EventCommand`, initialized with the `PingCommand` action object and sent over the supplied `EventBus`, but only after the command is executed, not before. Registers two handlers one to handle when the command succeeds and returns a result and the second to handle any errors or exceptions thrown by the `PingHandler`. Both handlers simply log the result data or the error message to the browser's console or log file. Lastly, the command is executed with the `execute()` method. Until the `execute()` method is actually invoked, all we are doing is configuring the `FluentCommand` to respond after the command call is made.
+This last bit, creates a new instance of the fluent command `EventCommand`, initialized with the `PingCommand` action object and sent over the supplied `EventBus`, but only after the command is executed, not before. 
+
+Then registers two user listeners with methods `onSucess` and `onFailure`. One to handle when the command succeeds with a result and the second to handle any errors or exceptions thrown by the `PingHandler`. Both handlers simply log the result data or the error message to the browser's console or log file. Lastly, the command is executed with the `execute()` method. Until the `execute()` method is actually invoked, all we are doing is configuring the `FluentCommand` to respond after the command call is made.
+
+## Command factory methods
+To make things more readable and hide as much of the mundane details as possible, Fluent Command library, encourages the use of factory methods. For this purpose, we named the action object of the ping command, the `PingCommand` instead of the `PingAction`. In essence, the `EventCommand` or `RemoteCommand` concrete instances are hidden from our view, as they are irrelevant to our purpose. The command will be executed over one of these communication channels.
+
+Our command example above simplifies to the following:
+```java
+PingCommand.ping("Hello World!", bus)
+  .toString(GWT::log, GWT::log)
+  .execute();
+```
+The static method `PingCommand.ping(String data, EventBus bus)` is a factory method that returns an `EventCommand` and hides the details of command creation. Similarly the static method `PingCommand.ping(String data)` is a factory method and omitting the `EventBus` parameter, we create a `RemoteCommand` that will send the same ping command over _GWT's RPC mechanism_ to the serve. Factory methods make it convenient and hide unnecessary details in our code.
+
+The second change is the `toString(Consumer<String> success, Consumer<String> failure)` command method, that takes two parameters functional interfaces both of which consume a string. Both parameters are invoked with `GWT::log` method references. This is a convenience method just like the normal `Object.toString` method is for converting the contents of an object to a string. Instead here we convert the ping result and if an error occurs the error to a string and log it a console. Hint, an even simpler `toString(GWT::log)` accomplishes the same thing by supplying the `GWT::log` method reference for both _success_ and _error_, which ever one happens to be after command execution.
