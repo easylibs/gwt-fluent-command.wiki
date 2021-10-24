@@ -10,5 +10,23 @@ The **Fluent Command** library comes with two simple commands fully implemented 
 
 The first command is `PingCommand` which sends action data (a string) over to a `PingHandler` which optionally prefixes the data string with another prefix string (supplied in the handler's constructor) and returns the result as a plain POJO String. The `PingHandler` is simple enough where we can use it on both client and server sides.
 
-The second command is `EchoCommand` which also sends a action string data over to an `EchoHandler`, which again optionally prefixes the data string with supplied prefix string (supplied in the handler's constructor) and returns the result. The two commands are very similar with the following exception. The `PingHandler` returns a plain old java String as result and `EchoCommand` returns an DOA `EchoResult` object that has the echo result string as a field. 
- 
+The second command is `EchoCommand` which also sends a action string data over to an `EchoHandler`, which again optionally prefixes the data string with supplied prefix string (supplied in the handler's constructor) and returns the result. The two commands are very similar with the following exception. The `PingHandler` returns a plain old java String as result and `EchoCommand` returns an DOA `EchoResult` object that has the echo result string as a field.
+
+## Using the FluentCommand interface/pattern
+First lets setup the ping command so we can use it. The `PingCommand` is already supplied with the library and we will get into the instructions how to build commands in another section. For now lets learn how to use commands.
+
+Lets setup and GWT `EventBus` where we can fire `PingCommands` to event `PingHandler`. The action object will be dispatched over the `EventBus` and routed to our `PingHandler`. The result will be returned via `FluentCommand` methods used.
+
+This is how we setup the event bus and add our `PingHandler`.
+```java
+EventBus bus = new CommandEventBus();
+bus.addHandler(EventCommand.type(), new PingHandler());
+```
+`EventCommands` are pretty simple to setup and they work on both client and server sides. Great for testing as you easily simulate data being returned from the server without actually having to configure and remote calls in your test code.
+```java
+EventCommand.newInstance(new PingCommand("Hello World!"), bus)
+    .onSuccess((String result) -> GWT.log(result))
+    .onFailure((Throwable caught) -> GWT.log(caught.getMessage())
+    .execute();
+```
+This last bit, creates a new instance of the fluent command `EventCommand`, initialized with the `PingCommand` action object and sent over the supplied `EventBus`, but only after the command is executed, not before. Registers two handlers one to handle when the command succeeds and returns a result and the second to handle any errors or exceptions thrown by the `PingHandler`. Both handlers simply log the result data or the error message to the browser's console or log file. Lastly, the command is executed with the `execute()` method. Until the `execute()` method is actually invoked, all we are doing is configuring the `FluentCommand` to respond after the command call is made.
