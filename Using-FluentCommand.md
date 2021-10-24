@@ -1,0 +1,3 @@
+The `FluentCommand` interface is the high level API of working with commands. It is responsible for configuring the command and what to do with the data received after a command is executed. The fluent command interface also handles how to handle error, instrument progress of a command, map results to other values and much more.
+
+**Note**, for demonstration purposes on this page, we will mainly use `EventCommand` but same exact `FluentCommand` usage applies to all concrete implementations of all the other concrete commands including `RemoteCommand`, `GwtDispatchCommand`, `LocalCommand` and `ExternalCommand`.
