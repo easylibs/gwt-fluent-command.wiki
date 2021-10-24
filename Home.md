@@ -19,10 +19,10 @@ Fluent programming, or command chaining as it is sometimes called, is a programm
 
 Here is an real life example, from some of the author's live product code, that shows how **FluentCommand** can simplify, somewhat complex UI behavior on a client. This command fetches a listed item from an online _ecommerce_ store and then updates various states of the UI, including an full screen overlay, the grays out the screen and displays an animated busy indicator, all controlled by the `FluentCommand` object. When the command first executes, the busy state is set to `true`, and when it completes, successfully or not, the busy state is changed to `false` or not busy and the overlay disappears. Besides all the other actions that take place such as updating the view and reporting failure:
 ```java
-GetItemListingAction.getItem(ClientSecurity.getToken(), itemID))
+GetItemListingAction.getItem(ClientSecurity.getToken(), itemID)
 	.onBusy(BusyOverlay::setBusy)
-	.onFailure(Command::logFailure)
-	.onFailure(Command::showAlertDialog)
+	.onFailure(ClientUtils::logFailure)
+	.onFailure(ClientUtils::showAlertDialog)
 	.map(GetItemListingResult::getItem)
 	.onSuccess(getView()::setItem)
 	.onSuccess(this::setItem)
